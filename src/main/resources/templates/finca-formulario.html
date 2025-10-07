@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nueva Finca</title>
+    <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4">
+                        <h2 class="text-center mb-4 text-primary">Registrar Nueva Finca</h2>
+
+                        <form th:action="@{/fincas/guardar}" th:object="${finca}" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" th:field="*{nombre}" class="form-control" placeholder="Ej. Finca El Paraíso" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Ubicación</label>
+                                <input type="text" th:field="*{ubicacion}" class="form-control" placeholder="Ej. Jambaló, Cauca" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Propietario</label>
+                                <select th:field="*{usuario}" class="form-select">
+                                    <option value="">Seleccione un propietario</option>
+                                    <option th:each="u : ${usuarios}" th:value="${u}" th:text="${u.nombre}"></option>
+                                </select>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                            </div>
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <a th:href="@{/fincas}" class="text-decoration-none text-secondary">← Volver a la lista</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

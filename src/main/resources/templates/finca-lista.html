@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Fincas</title>
+    <link rel="stylesheet" th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}">
+</head>
+<body class="bg-light py-5">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="text-primary mb-0">Fincas Registradas</h2>
+                            <a th:href="@{/fincas/nueva}" class="btn btn-success">➕ Nueva Finca</a>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Ubicación</th>
+                                        <th>Propietario</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="finca : ${fincas}">
+                                        <td th:text="${finca.id}"></td>
+                                        <td th:text="${finca.nombre}"></td>
+                                        <td th:text="${finca.ubicacion}"></td>
+                                        <td th:text="${finca.usuario != null ? finca.usuario.nombre : 'Sin asignar'}"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a th:href="@{/}" class="btn btn-outline-secondary">← Volver al inicio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
